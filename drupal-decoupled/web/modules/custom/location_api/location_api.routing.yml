@@ -1,0 +1,7 @@
+location_api.location_autocomplete:
+  path: '/api/locations'
+  defaults:
+    _controller: '\Drupal\location_api\Controller\LocationController::autocomplete'
+    _title: 'Location Autocomplete'
+  requirements:
+    _permission: 'access content'

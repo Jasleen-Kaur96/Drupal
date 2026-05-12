@@ -1,0 +1,17 @@
+auth_api.signup:
+  path: '/api/auth/signup'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\auth_api\Controller\AuthController::signup'
+    _format: 'json'
+  requirements:
+    _access: 'TRUE'
+
+auth_api.signin:
+  path: '/api/auth/signin'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\auth_api\Controller\AuthController::signin'
+    _format: 'json'
+  requirements:
+    _access: 'TRUE'

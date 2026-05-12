@@ -1,0 +1,5 @@
+name: Auth API
+type: module
+description: Custom authentication endpoints
+core_version_requirement: ^10 || ^11
+package: Custom

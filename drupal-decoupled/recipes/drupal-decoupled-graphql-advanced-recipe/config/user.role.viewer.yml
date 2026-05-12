@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - graphql
+    - webform
+id: viewer
+label: Viewer
+weight: -7
+is_admin: false
+permissions:
+  - 'access any webform configuration'
+  - 'execute graphql_compose_server arbitrary graphql requests'

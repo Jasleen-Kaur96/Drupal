@@ -1,0 +1,77 @@
+import { type FragmentOf, readFragment } from "gql.tada";
+import { Testimonial } from "@/components/blocks";
+import { MediaImageFragment } from "@/graphql/fragments/media";
+import { graphql } from "@/graphql/gql.tada";
+import { resolveMediaImage } from "@/integration/resolvers/helpers";
+
+interface ParagraphTestimonialProps {
+  paragraph: FragmentOf<typeof ParagraphTestimonialFragment>;
+}
+
+const ParagraphAuthorFragment = graphql(
+  `
+    fragment ParagraphAuthorFragment on ParagraphAuthor {
+      __typename
+      id
+      image {
+        ...MediaImageFragment
+      }
+      name
+      company
+      position
+    }
+  `,
+  [MediaImageFragment],
+);
+
+export const ParagraphTestimonialFragment = graphql(
+  `
+    fragment ParagraphTestimonialFragment on ParagraphTestimonial {
+      __typename
+      id
+      quote
+      author {
+        __typename
+        ...ParagraphAuthorFragment
+      }
+    }
+  `,
+  [ParagraphAuthorFragment],
+);
+
+export const ParagraphTestimonialResolver = ({
+  paragraph,
+}: ParagraphTestimonialProps) => {
+  const {
+    id,
+    quote,
+    author: authorFragment,
+  } = readFragment(ParagraphTestimonialFragment, paragraph);
+  const {
+    name,
+    position,
+    company,
+    image: imageFragment,
+  } = readFragment(
+    ParagraphAuthorFragment,
+    authorFragment as FragmentOf<typeof ParagraphAuthorFragment>,
+  );
+  const image = resolveMediaImage(imageFragment);
+
+  return (
+    <div className="bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <Testimonial
+      id={id}
+      key={id}
+      quote={quote}
+      author={{
+        name,
+        position,
+        company,
+        // @ts-expect-error - fix typings.
+        avatar: image,
+      }}
+    />
+    </div>
+  );
+};

@@ -1,0 +1,17 @@
+property_api.book:
+  path: '/api/book'
+  defaults:
+    _controller: '\Drupal\property_api\Controller\BookingController::book'
+    _title: 'Book Property'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+
+property_api.search:
+  path: '/api/properties'
+  defaults:
+    _controller: '\Drupal\property_api\Controller\PropertyController::search'
+    _title: 'Search Property'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'

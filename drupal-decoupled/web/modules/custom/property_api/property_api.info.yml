@@ -1,0 +1,5 @@
+name: Property API
+type: module
+description: Custom API for property search and booking.
+core_version_requirement:  ^10 || ^11
+package: Custom
